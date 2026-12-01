@@ -116,7 +116,7 @@
         }
 
         /* =========================================
-           1. FAST INTRO ANIMATION ("GS")
+           1. FAST INTRO ANIMATION ("GS" - FONT TOTEM)
            ========================================= */
         #intro-screen {
             position: fixed;
@@ -135,10 +135,11 @@
         }
 
         .gs-monogram {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Totem', 'Syne', sans-serif;
             font-weight: 800;
             font-size: clamp(5rem, 16vw, 12rem);
-            letter-spacing: -0.05em;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
             color: var(--text-primary);
             text-shadow: 0 0 50px rgba(181, 25, 52, 0.55);
             user-select: none;
@@ -223,7 +224,7 @@
         .delay-500 { transition-delay: 0.52s; }
 
         /* =========================================
-           3. TILTED ARCHITECTURAL ELEMENTS
+           3. TILTED ARCHITECTURAL ELEMENTS (NO CROP)
            ========================================= */
         .tilted-tag {
             transform: rotate(-2deg);
@@ -233,19 +234,31 @@
             transform: rotate(0deg) scale(1.03);
         }
 
-        /* Angled Marquee Ticker */
+        /* Angled Marquee Ticker — Full Bleed & Uncropped */
+        .marquee-section {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            overflow: hidden;
+            padding-block: clamp(3.25rem, 6.5vw, 5.5rem);
+        }
+
         .marquee-wrapper {
-            transform: rotate(-2.4deg) scale(1.06);
+            width: 114vw;
+            margin-left: -7vw;
+            transform: rotate(-2.4deg);
+            transform-origin: center center;
             background: linear-gradient(90deg, #4D0612 0%, #7A091C 50%, #4D0612 100%);
-            border-top: 1px solid rgba(246, 232, 234, 0.18);
-            border-bottom: 1px solid rgba(246, 232, 234, 0.18);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            border-top: 1px solid rgba(246, 232, 234, 0.2);
+            border-bottom: 1px solid rgba(246, 232, 234, 0.2);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
         }
 
         .marquee-track {
             display: flex;
             width: max-content;
-            animation: marqueeScroll 28s linear infinite;
+            will-change: transform;
+            animation: marqueeScroll 32s linear infinite;
         }
 
         .marquee-wrapper:hover .marquee-track {
@@ -253,8 +266,8 @@
         }
 
         @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
 
         /* Asymmetric Tilted Portfolio Cards */
@@ -324,10 +337,10 @@
     <div id="cursor-glow" class="cursor-glow hidden md:block"></div>
 
     <!-- =========================================
-         1. INTRO OVERLAY ("GS")
+         1. INTRO OVERLAY ("GS" - FONT TOTEM)
          ========================================= -->
     <div id="intro-screen" aria-hidden="true">
-        <div id="gs-logo" class="gs-monogram">GS</div>
+        <div id="gs-logo" class="gs-monogram font-totem">GS</div>
     </div>
 
     <!-- =========================================
@@ -369,7 +382,7 @@
                 </div>
 
                 <!-- HEAD-TITLE: Gede Suparyane (Font Totem) -->
-                <h1 class="head-title font-totem font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight text-alabaster leading-[1.03] mb-5">
+                <h1 class="head-title font-totem font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight text-alabaster leading-[1.05] mb-5">
                     <span class="hero-mask">
                         <span class="hero-anim-title delay-200 inline-block">Gede Suparyane</span>
                     </span>
@@ -400,11 +413,12 @@
         </section>
 
         <!-- =========================================
-             3. ANGLED MARQUEE TICKER (ELEMEN MIRING)
+             3. ANGLED MARQUEE TICKER (UNCROPPED)
              ========================================= -->
-        <div class="relative z-20 py-4 overflow-hidden my-4">
-            <div class="marquee-wrapper py-3.5">
+        <div class="marquee-section select-none">
+            <div class="marquee-wrapper py-3.5 sm:py-4">
                 <div class="marquee-track font-display font-bold text-sm sm:text-base tracking-[0.16em] uppercase text-alabaster/95">
+                    <!-- Set 1 -->
                     <span class="mx-6">WEB DEVELOPMENT</span>
                     <span class="text-champagne">✦</span>
                     <span class="mx-6">UI/UX DESIGN</span>
@@ -415,7 +429,29 @@
                     <span class="text-champagne">✦</span>
                     <span class="mx-6">CLEAN CODE</span>
                     <span class="text-champagne">✦</span>
-                    <!-- Duplicated for seamless loop -->
+                    <!-- Set 2 -->
+                    <span class="mx-6">WEB DEVELOPMENT</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">UI/UX DESIGN</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">ALGORITHMS</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">INTERACTIVE WEB</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">CLEAN CODE</span>
+                    <span class="text-champagne">✦</span>
+                    <!-- Set 3 (Seamless Duplicate Half) -->
+                    <span class="mx-6">WEB DEVELOPMENT</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">UI/UX DESIGN</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">ALGORITHMS</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">INTERACTIVE WEB</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">CLEAN CODE</span>
+                    <span class="text-champagne">✦</span>
+                    <!-- Set 4 (Seamless Duplicate Half) -->
                     <span class="mx-6">WEB DEVELOPMENT</span>
                     <span class="text-champagne">✦</span>
                     <span class="mx-6">UI/UX DESIGN</span>
@@ -572,7 +608,7 @@
             <div class="sticky top-0 z-10 flex items-center justify-between px-6 sm:px-8 py-5 bg-maroon-card/95 backdrop-blur-md border-b border-alabaster/12">
                 <div>
                     <span id="modal-index" class="font-mono text-xs text-champagne tracking-widest uppercase">01 / WEB APP</span>
-                    <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-alabaster mt-0.5">Judul Proyek</h3>
+                    <h3 id="modal-title" class="font-totem font-extrabold text-2xl sm:text-3xl text-alabaster mt-0.5">Judul Proyek</h3>
                 </div>
                 <button id="close-modal-btn" type="button" aria-label="Tutup modal" class="w-10 h-10 rounded-full bg-maroon-velvet hover:bg-maroon-crimson border border-alabaster/15 text-alabaster flex items-center justify-center transition-colors cursor-pointer">
                     ✕
@@ -768,11 +804,9 @@
         const replayIntroBtn = document.getElementById('replay-intro-btn');
 
         function playGsIntro() {
-            // Reset hero reveal state
             document.body.classList.remove('hero-revealed');
             document.body.style.overflow = 'hidden';
 
-            // Reset & retrigger intro animations
             introScreen.classList.remove('is-hidden', 'animate-intro-bg');
             gsLogo.classList.remove('animate-gs-text');
             
@@ -781,7 +815,6 @@
             introScreen.classList.add('animate-intro-bg');
             gsLogo.classList.add('animate-gs-text');
 
-            // Complete intro and trigger Hero entrance
             setTimeout(() => {
                 introScreen.classList.add('is-hidden');
                 document.body.style.overflow = '';
@@ -987,7 +1020,6 @@
                 if (status) status.textContent = `Simpul dikunjungi: ${visited}`;
                 bfsStep++;
             } else {
-                // Reset
                 nodes.forEach((_, idx) => {
                     const el = document.getElementById(`bfs-node-${idx}`);
                     if (el) {
