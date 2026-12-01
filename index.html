@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gede Suparyane — Portofolio Karya & Eksplorasi Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: {
+                            obsidian: '#120205',
+                            base: '#160206',
+                            velvet: '#24040A',
+                            card: '#330710',
+                            elevated: '#420A16',
+                            primary: '#7A091C',
+                            crimson: '#B51934',
+                        },
+                        alabaster: '#F6E8EA',
+                        dusty: '#C7A4AA',
+                        champagne: '#DFBE8C',
+                    },
+                    fontFamily: {
+                        totem: ['Totem', 'Syne', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: 'Totem';
+            src: url('totem.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .font-totem {
+            font-family: 'Totem', 'Syne', sans-serif;
+        }
+
+        :root {
+            --bg-obsidian: #120205;
+            --bg-base: #160206;
+            --bg-velvet: #24040A;
+            --bg-card: #330710;
+            --accent-maroon: #7A091C;
+            --accent-crimson: #B51934;
+            --text-primary: #F6E8EA;
+            --text-secondary: #C7A4AA;
+            --accent-gold: #DFBE8C;
+            --border-hairline: rgba(245, 224, 227, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-obsidian);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-maroon);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-crimson);
+        }
+
+        /* Subtle Grain Overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Cursor Ambient Maroon Spotlight */
+        .cursor-glow {
+            position: fixed;
+            width: 560px;
+            height: 560px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(181, 25, 52, 0.15) 0%, rgba(122, 9, 28, 0.05) 45%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        /* =========================================
+           1. FAST INTRO ANIMATION ("GS")
+           ========================================= */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-obsidian);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all;
+        }
+
+        #intro-screen.is-hidden {
+            display: none;
+            pointer-events: none;
+        }
+
+        .gs-monogram {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(5rem, 16vw, 12rem);
+            letter-spacing: -0.05em;
+            color: var(--text-primary);
+            text-shadow: 0 0 50px rgba(181, 25, 52, 0.55);
+            user-select: none;
+            will-change: transform, opacity, filter;
+        }
+
+        @keyframes gsKineticSequence {
+            0% {
+                transform: scale(0.08);
+                opacity: 0;
+                filter: blur(16px);
+            }
+            38% {
+                transform: scale(1);
+                opacity: 1;
+                filter: blur(0px);
+            }
+            65% {
+                transform: scale(1.03);
+                opacity: 1;
+                filter: blur(0px);
+            }
+            100% {
+                transform: scale(4.2);
+                opacity: 0;
+                filter: blur(18px);
+            }
+        }
+
+        @keyframes introBgFadeOut {
+            0%, 68% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .animate-gs-text {
+            animation: gsKineticSequence 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-intro-bg {
+            animation: introBgFadeOut 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* =========================================
+           2. HERO CENTERED STAGGERED REVEAL
+           ========================================= */
+        .hero-mask {
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .hero-anim-item {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-anim-title {
+            opacity: 0;
+            transform: translateY(105%);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body.hero-revealed .hero-anim-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.hero-revealed .hero-anim-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 0.08s; }
+        .delay-200 { transition-delay: 0.22s; }
+        .delay-350 { transition-delay: 0.38s; }
+        .delay-500 { transition-delay: 0.52s; }
+
+        /* =========================================
+           3. TILTED ARCHITECTURAL ELEMENTS
+           ========================================= */
+        .tilted-tag {
+            transform: rotate(-2deg);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tilted-tag:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        /* Angled Marquee Ticker */
+        .marquee-wrapper {
+            transform: rotate(-2.4deg) scale(1.06);
+            background: linear-gradient(90deg, #4D0612 0%, #7A091C 50%, #4D0612 100%);
+            border-top: 1px solid rgba(246, 232, 234, 0.18);
+            border-bottom: 1px solid rgba(246, 232, 234, 0.18);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Asymmetric Tilted Portfolio Cards */
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-hairline);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.4s ease,
+                        border-color 0.4s ease,
+                        box-shadow 0.5s ease;
+        }
+
+        @media (min-width: 768px) {
+            .project-card.tilt-left {
+                transform: rotate(-1.4deg);
+            }
+            .project-card.tilt-right {
+                transform: rotate(1.4deg);
+            }
+        }
+
+        .project-card:hover {
+            transform: rotate(0deg) translateY(-10px) !important;
+            background-color: #3D0914;
+            border-color: rgba(223, 190, 140, 0.38);
+            box-shadow: 0 24px 50px -12px rgba(10, 1, 3, 0.75), 0 0 30px rgba(181, 25, 52, 0.18);
+        }
+
+        /* Diagonal Section Divider */
+        .diagonal-velvet-section {
+            background-color: var(--bg-velvet);
+            clip-path: polygon(0 4%, 100% 0%, 100% 96%, 0% 100%);
+        }
+
+        @media (max-width: 768px) {
+            .diagonal-velvet-section {
+                clip-path: polygon(0 1.8%, 100% 0%, 100% 98.2%, 0% 100%);
+            }
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tilted Stamp Badge */
+        .stamp-badge {
+            transform: rotate(5deg);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .stamp-badge:hover {
+            transform: rotate(0deg) scale(1.04);
+        }
+    </style>
+</head>
+<body class="selection:bg-maroon-crimson selection:text-alabaster">
+
+    <!-- Subtle Film Grain & Cursor Glow -->
+    <div class="noise-overlay"></div>
+    <div id="cursor-glow" class="cursor-glow hidden md:block"></div>
+
+    <!-- =========================================
+         1. INTRO OVERLAY ("GS")
+         ========================================= -->
+    <div id="intro-screen" aria-hidden="true">
+        <div id="gs-logo" class="gs-monogram">GS</div>
+    </div>
+
+    <!-- =========================================
+         MINIMAL FLOATING HEADER
+         ========================================= -->
+    <header class="fixed top-0 left-0 right-0 z-30 px-6 md:px-12 py-5 flex items-center justify-between pointer-events-none">
+        <a href="#top" class="pointer-events-auto font-display font-extrabold text-xl tracking-tight text-alabaster hover:text-champagne transition-colors flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-maroon-crimson"></span>
+            <span>GS.</span>
+        </a>
+
+        <nav class="pointer-events-auto flex items-center gap-1 sm:gap-2 bg-maroon-velvet/80 backdrop-blur-md border border-alabaster/15 px-3 py-1.5 rounded-full shadow-lg">
+            <a href="#karya" class="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Karya</a>
+            <a href="#prinsip" class="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Prinsip</a>
+            <a href="#tentang" class="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Tentang</a>
+        </nav>
+    </header>
+
+    <!-- =========================================
+         2. CENTERED HERO SECTION
+         ========================================= -->
+    <main id="top" class="relative z-10">
+        <section class="min-h-screen w-full flex flex-col items-center justify-center px-6 relative overflow-hidden">
+            <!-- Architectural Subtle Background Lines -->
+            <div class="absolute inset-0 pointer-events-none flex justify-center items-center opacity-20">
+                <div class="w-[75vw] h-[75vw] max-w-[780px] max-h-[780px] rounded-full border border-alabaster/10"></div>
+                <div class="absolute w-[52vw] h-[52vw] max-w-[540px] max-h-[540px] rounded-full border border-maroon-crimson/30 rotate-12"></div>
+            </div>
+
+            <!-- HEAD-CONTENT DEAD CENTER -->
+            <div class="head-content max-w-4xl mx-auto text-center flex flex-col items-center justify-center relative z-10">
+                
+                <!-- Tilted Minimalist Tag -->
+                <div class="hero-anim-item delay-100 mb-6">
+                    <span class="tilted-tag inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-maroon-card/90 border border-alabaster/20 text-[11px] sm:text-xs font-mono tracking-[0.18em] uppercase text-champagne shadow-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-maroon-crimson animate-pulse"></span>
+                        INFORMATIKA • WEB DEVELOPER • CREATIVE CODER
+                    </span>
+                </div>
+
+                <!-- HEAD-TITLE: Gede Suparyane (Font Totem) -->
+                <h1 class="head-title font-totem font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight text-alabaster leading-[1.03] mb-5">
+                    <span class="hero-mask">
+                        <span class="hero-anim-title delay-200 inline-block">Gede Suparyane</span>
+                    </span>
+                </h1>
+
+                <!-- SUBTITLE: Berbagai hasil karya dari saya -->
+                <p class="hero-anim-item delay-350 text-lg sm:text-2xl text-dusty font-normal max-w-xl mx-auto leading-relaxed mb-10">
+                    Berbagai hasil karya dari saya — merancang antarmuka web yang fungsional, bersih, dan berkarakter.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="hero-anim-item delay-500 flex flex-wrap items-center justify-center gap-4">
+                    <a href="#karya" class="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-maroon-primary hover:bg-maroon-crimson text-alabaster font-semibold text-sm sm:text-base transition-all duration-300 shadow-[0_10px_30px_rgba(122,9,28,0.5)] hover:shadow-[0_14px_36px_rgba(181,25,52,0.65)] hover:-translate-y-0.5">
+                        <span>Lihat Karya</span>
+                        <span class="inline-block transition-transform duration-300 group-hover:translate-y-1">↓</span>
+                    </a>
+                    <a href="#tentang" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-maroon-velvet/80 hover:bg-maroon-card border border-alabaster/20 hover:border-alabaster/40 text-alabaster font-medium text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5">
+                        <span>Tentang Saya</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Minimal Scroll Indicator at Bottom -->
+            <div class="hero-anim-item delay-500 absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-dusty/60">
+                <span class="text-[10px] font-mono uppercase tracking-[0.25em]">Gulir</span>
+                <div class="w-px h-8 bg-gradient-to-b from-champagne/60 to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             3. ANGLED MARQUEE TICKER (ELEMEN MIRING)
+             ========================================= -->
+        <div class="relative z-20 py-4 overflow-hidden my-4">
+            <div class="marquee-wrapper py-3.5">
+                <div class="marquee-track font-display font-bold text-sm sm:text-base tracking-[0.16em] uppercase text-alabaster/95">
+                    <span class="mx-6">WEB DEVELOPMENT</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">UI/UX DESIGN</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">ALGORITHMS</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">INTERACTIVE WEB</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">CLEAN CODE</span>
+                    <span class="text-champagne">✦</span>
+                    <!-- Duplicated for seamless loop -->
+                    <span class="mx-6">WEB DEVELOPMENT</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">UI/UX DESIGN</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">ALGORITHMS</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">INTERACTIVE WEB</span>
+                    <span class="text-champagne">✦</span>
+                    <span class="mx-6">CLEAN CODE</span>
+                    <span class="text-champagne">✦</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================
+             4. HASIL KARYA PILIHAN (FILTERABLE + TILTED CARDS)
+             ========================================= -->
+        <section id="karya" class="py-24 sm:py-32 px-6 md:px-12 max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal-on-scroll">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-[0.22em] text-champagne mb-3">01 — ARSIP TERPILIH</p>
+                    <h2 class="font-totem font-extrabold text-3xl sm:text-5xl text-alabaster tracking-tight">
+                        Hasil Karya Pilihan
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-maroon-crimson text-alabaster border border-maroon-crimson transition-all">
+                        Semua
+                    </button>
+                    <button data-filter="Web App" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-maroon-card/70 text-dusty hover:text-alabaster border border-alabaster/15 transition-all">
+                        Web App
+                    </button>
+                    <button data-filter="UI & Template" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-maroon-card/70 text-dusty hover:text-alabaster border border-alabaster/15 transition-all">
+                        UI & Template
+                    </button>
+                    <button data-filter="Eksperimen" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-maroon-card/70 text-dusty hover:text-alabaster border border-alabaster/15 transition-all">
+                        Eksperimen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Asymmetric 2-Column Portfolio Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- =========================================
+             5. PENDEKATAN & PRINSIP (DIAGONAL SECTION)
+             ========================================= -->
+        <section id="prinsip" class="diagonal-velvet-section py-28 sm:py-36 px-6 md:px-12 my-8 border-y border-alabaster/10">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-16 reveal-on-scroll">
+                    <p class="font-mono text-xs uppercase tracking-[0.22em] text-champagne mb-3">02 — CARA KERJA</p>
+                    <h2 class="font-totem font-extrabold text-3xl sm:text-5xl text-alabaster tracking-tight max-w-2xl">
+                        Pendekatan & Prinsip dalam Membangun Web
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Principle 01 -->
+                    <div class="reveal-on-scroll p-8 rounded-2xl bg-maroon-base/70 border border-alabaster/12 hover:border-champagne/40 transition-colors">
+                        <span class="block font-display font-extrabold text-4xl sm:text-5xl text-champagne/90 mb-6">01</span>
+                        <h3 class="font-display font-bold text-xl text-alabaster mb-3">Estetika Tanpa Kebisingan</h3>
+                        <p class="text-dusty text-sm sm:text-base leading-relaxed">
+                            Mengutamakan hierarki tipografi yang tegas, ruang bernapas yang lega, serta palet warna kontras agar pengguna langsung fokus pada esensi konten.
+                        </p>
+                    </div>
+
+                    <!-- Principle 02 -->
+                    <div class="reveal-on-scroll md:translate-y-6 p-8 rounded-2xl bg-maroon-base/70 border border-alabaster/12 hover:border-champagne/40 transition-colors">
+                        <span class="block font-display font-extrabold text-4xl sm:text-5xl text-champagne/90 mb-6">02</span>
+                        <h3 class="font-display font-bold text-xl text-alabaster mb-3">Kode Fungsional & Terstruktur</h3>
+                        <p class="text-dusty text-sm sm:text-base leading-relaxed">
+                            Setiap baris kode ditulis dengan pertimbangan performa dan keterbacaan—mulai dari manipulasi DOM murni hingga implementasi logika algoritma.
+                        </p>
+                    </div>
+
+                    <!-- Principle 03 -->
+                    <div class="reveal-on-scroll md:translate-y-12 p-8 rounded-2xl bg-maroon-base/70 border border-alabaster/12 hover:border-champagne/40 transition-colors">
+                        <span class="block font-display font-extrabold text-4xl sm:text-5xl text-champagne/90 mb-6">03</span>
+                        <h3 class="font-display font-bold text-xl text-alabaster mb-3">Interaksi yang Bermakna</h3>
+                        <p class="text-dusty text-sm sm:text-base leading-relaxed">
+                            Animasi bukan sekadar hiasan, melainkan penunjuk arah visual yang responsif, ringan, dan memberikan umpan balik instan saat dieksplorasi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             6. TENTANG & KONTAK
+             ========================================= -->
+        <section id="tentang" class="py-24 sm:py-32 px-6 md:px-12 max-w-5xl mx-auto">
+            <div class="reveal-on-scroll rounded-3xl bg-maroon-card/85 border border-alabaster/15 p-8 sm:p-14 relative overflow-hidden shadow-2xl">
+                <!-- Decorative Maroon Accent Glow -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-maroon-crimson/20 blur-3xl pointer-events-none"></div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-[0.22em] text-champagne mb-3">03 — PROFIL SINGKAT</p>
+                        <h2 class="font-totem font-extrabold text-3xl sm:text-5xl text-alabaster tracking-tight">
+                            Mari Berdiskusi & Berkolaborasi
+                        </h2>
+                    </div>
+
+                    <!-- Tilted Status Stamp Badge -->
+                    <div class="stamp-badge self-start md:self-center inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-maroon-obsidian border border-champagne/40 text-champagne font-mono text-xs uppercase tracking-wider shadow-lg">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Tersedia untuk Kolaborasi</span>
+                    </div>
+                </div>
+
+                <p class="text-dusty text-base sm:text-lg leading-relaxed max-w-3xl mb-10">
+                    Saya <strong class="text-alabaster font-semibold">Gede Suparyane</strong>, pengembang web dan mahasiswa Informatika yang tertarik pada persimpangan antara rekayasa perangkat lunak, visualisasi algoritma, dan desain antarmuka web modern. Senang membangun produk digital yang terasa berbeda dari template pada umumnya.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <button id="copy-email-btn" type="button" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-maroon-primary hover:bg-maroon-crimson text-alabaster font-semibold text-sm sm:text-base transition-all duration-300 shadow-lg hover:-translate-y-0.5 cursor-pointer">
+                        <span>Salin Email: halo@gedesuparyane.id</span>
+                        <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+
+                    <a href="#karya" class="px-6 py-3.5 rounded-full border border-alabaster/20 hover:border-alabaster/40 text-dusty hover:text-alabaster text-sm sm:text-base font-medium transition-colors">
+                        Kembali ke Karya ↑
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         FOOTER + REPLAY INTRO BUTTON
+         ========================================= -->
+    <footer class="border-t border-alabaster/10 py-10 px-6 md:px-12 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-dusty">
+        <p>© <span id="year-now">2026</span> Gede Suparyane. Dirancang dengan tema Merah Marun Pekat.</p>
+        
+        <button id="replay-intro-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-maroon-velvet hover:bg-maroon-card border border-alabaster/15 text-champagne hover:text-alabaster font-mono text-xs transition-all cursor-pointer">
+            <span>↻</span>
+            <span>Putar Ulang Intro</span>
+        </button>
+    </footer>
+
+    <!-- =========================================
+         INTERACTIVE PROJECT DETAIL MODAL
+         ========================================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-maroon-obsidian/85 backdrop-blur-md opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
+        <div id="modal-panel" class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-maroon-card border border-alabaster/20 shadow-[0_30px_80px_rgba(0,0,0,0.85)] transform scale-95 transition-transform duration-300">
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-10 flex items-center justify-between px-6 sm:px-8 py-5 bg-maroon-card/95 backdrop-blur-md border-b border-alabaster/12">
+                <div>
+                    <span id="modal-index" class="font-mono text-xs text-champagne tracking-widest uppercase">01 / WEB APP</span>
+                    <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-alabaster mt-0.5">Judul Proyek</h3>
+                </div>
+                <button id="close-modal-btn" type="button" aria-label="Tutup modal" class="w-10 h-10 rounded-full bg-maroon-velvet hover:bg-maroon-crimson border border-alabaster/15 text-alabaster flex items-center justify-center transition-colors cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <p id="modal-desc" class="text-dusty text-base leading-relaxed"></p>
+
+                <!-- Tech Stack Tags -->
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+
+                <!-- Key Highlights -->
+                <div class="p-5 rounded-2xl bg-maroon-velvet/80 border border-alabaster/10">
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-champagne mb-3">Sorotan Fitur & Implementasi</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-sm text-alabaster/90 list-disc list-inside"></ul>
+                </div>
+
+                <!-- Live Interactive Preview Box inside Modal -->
+                <div class="rounded-2xl bg-maroon-obsidian border border-alabaster/15 overflow-hidden">
+                    <div class="px-4 py-2.5 bg-maroon-velvet border-b border-alabaster/10 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-maroon-crimson"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-champagne/70"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-alabaster/30"></span>
+                        </div>
+                        <span class="font-mono text-[11px] text-dusty">Simulasi Pratinjau Interaktif</span>
+                    </div>
+                    <div id="modal-live-demo" class="p-5 sm:p-6">
+                        <!-- Interactive mini-app injected dynamically per project -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-maroon-crimson text-alabaster text-sm font-medium shadow-2xl border border-alabaster/20 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        Email berhasil disalin ke papan klip!
+    </div>
+
+    <script>
+        // =========================================
+        // 1. PROJECT DATA & INTERACTIVE PREVIEWS
+        // =========================================
+        const PROJECTS = [
+            {
+                id: 'madenirjane',
+                number: '01',
+                title: 'MADENIRJANE',
+                category: 'Web App',
+                year: '2025',
+                tiltClass: 'tilt-left',
+                summary: 'Prototipe toko web produk pertanian (insektisida, fungisida, herbisida) berbasis HTML, CSS, & JS murni dengan filter katalog dinamis dan keranjang belanja.',
+                tags: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'DOM State'],
+                highlights: [
+                    'Penyaringan kategori produk pertanian secara instan tanpa memuat ulang halaman.',
+                    'Manajemen keranjang belanja interaktif dengan kalkulasi total otomatis.',
+                    'Antarmuka katalog responsif yang ramah pengguna di perangkat seluler.'
+                ],
+                renderDemo: () => `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-mono text-champagne">Katalog Mini MADENIRJANE</span>
+                            <span id="demo-cart-count" class="text-xs font-mono px-2.5 py-1 rounded-full bg-maroon-card text-alabaster border border-alabaster/15">Keranjang: 0 item</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-3 rounded-xl bg-maroon-velvet border border-alabaster/10 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-mono text-champagne">INSEKTISIDA</span>
+                                    <p class="font-semibold text-sm text-alabaster mt-0.5">Abamectin 18 EC</p>
+                                    <p class="text-xs text-dusty mt-1">Rp 65.000</p>
+                                </div>
+                                <button onclick="window.addDemoCart('Abamectin 18 EC')" class="mt-3 w-full py-1.5 rounded-lg bg-maroon-primary hover:bg-maroon-crimson text-xs font-medium text-alabaster transition-colors cursor-pointer">+ Tambah</button>
+                            </div>
+                            <div class="p-3 rounded-xl bg-maroon-velvet border border-alabaster/10 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-mono text-champagne">FUNGISIDA</span>
+                                    <p class="font-semibold text-sm text-alabaster mt-0.5">Mankozeb 80 WP</p>
+                                    <p class="text-xs text-dusty mt-1">Rp 82.000</p>
+                                </div>
+                                <button onclick="window.addDemoCart('Mankozeb 80 WP')" class="mt-3 w-full py-1.5 rounded-lg bg-maroon-primary hover:bg-maroon-crimson text-xs font-medium text-alabaster transition-colors cursor-pointer">+ Tambah</button>
+                            </div>
+                            <div class="p-3 rounded-xl bg-maroon-velvet border border-alabaster/10 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-mono text-champagne">HERBISIDA</span>
+                                    <p class="font-semibold text-sm text-alabaster mt-0.5">Glifosat 480 SL</p>
+                                    <p class="text-xs text-dusty mt-1">Rp 74.000</p>
+                                </div>
+                                <button onclick="window.addDemoCart('Glifosat 480 SL')" class="mt-3 w-full py-1.5 rounded-lg bg-maroon-primary hover:bg-maroon-crimson text-xs font-medium text-alabaster transition-colors cursor-pointer">+ Tambah</button>
+                            </div>
+                        </div>
+                        <p id="demo-cart-status" class="text-xs text-dusty italic">Klik "+ Tambah" untuk menguji state keranjang.</p>
+                    </div>
+                `
+            },
+            {
+                id: 'calcpaywall',
+                number: '02',
+                title: 'CalcPaywall',
+                category: 'Eksperimen',
+                year: '2025',
+                tiltClass: 'tilt-right',
+                offsetClass: 'md:mt-12',
+                summary: 'Aplikasi kalkulator instan interaktif yang dipadukan dengan konsep komedi paywall langganan—menggabungkan fungsionalitas cepat dan humor internet.',
+                tags: ['Interactive UI', 'Micro-Interactions', 'JavaScript', 'Satire UX'],
+                highlights: [
+                    'Kalkulator aritmatika real-time dengan respons tombol taktil.',
+                    'Mekanisme parodi "Langganan Pro" saat pengguna mencoba operasi perkalian atau pembagian.',
+                    'Eksplorasi desain antarmuka eksperimental yang menghibur tanpa mengorbankan estetika.'
+                ],
+                renderDemo: () => `
+                    <div class="max-w-sm mx-auto space-y-3">
+                        <div class="p-3 rounded-xl bg-maroon-velvet border border-alabaster/15 text-right font-mono">
+                            <div id="calc-sub" class="text-[11px] text-champagne h-4">Mode Gratis</div>
+                            <div id="calc-display" class="text-2xl font-bold text-alabaster">12 + 8 = 20</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+                            <button onclick="window.runCalcDemo('add')" class="py-2.5 rounded-lg bg-maroon-card hover:bg-maroon-elevated border border-alabaster/15 text-alabaster cursor-pointer">12 + 8 (Gratis)</button>
+                            <button onclick="window.runCalcDemo('sub')" class="py-2.5 rounded-lg bg-maroon-card hover:bg-maroon-elevated border border-alabaster/15 text-alabaster cursor-pointer">50 - 15 (Gratis)</button>
+                            <button onclick="window.runCalcDemo('mul')" class="py-2.5 rounded-lg bg-maroon-crimson/80 hover:bg-maroon-crimson border border-champagne/40 text-alabaster font-semibold cursor-pointer">7 × 9 (PRO 🔒)</button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'editorial-xml',
+                number: '03',
+                title: 'Editorial XML & Portal',
+                category: 'UI & Template',
+                year: '2024',
+                tiltClass: 'tilt-left',
+                summary: 'Desain template publikasi web modern yang bersih dan responsif untuk artikel literasi keuangan dan kegiatan akademik.',
+                tags: ['Editorial Grid', 'XML / RSS Structure', 'Typography', 'Responsive CSS'],
+                highlights: [
+                    'Struktur pembacaan artikel yang nyaman dengan rasio lebar kolom ideal.',
+                    'Integrasi skema metadata artikel untuk pengarsipan konten terstruktur.',
+                    'Adaptasi tata letak mulus dari layar desktop lebar hingga ponsel.'
+                ],
+                renderDemo: () => `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-champagne">Pratinjau Mode Baca Editorial</span>
+                            <button onclick="window.toggleEditorialFont()" class="px-3 py-1 rounded-full bg-maroon-card border border-alabaster/20 text-xs text-alabaster hover:border-champagne cursor-pointer">Ubah Ukuran Teks</button>
+                        </div>
+                        <article id="editorial-sample" class="p-4 rounded-xl bg-maroon-velvet border border-alabaster/10 text-sm text-dusty leading-relaxed transition-all">
+                            <h5 class="font-display font-bold text-alabaster text-base mb-1">Mengelola Arus Kas Mahasiswa Secara Terukur</h5>
+                            <p>Literasi keuangan dimulai dari pencatatan pos pengeluaran esensial serta pemisahan dana darurat sejak awal bulan...</p>
+                        </article>
+                    </div>
+                `
+            },
+            {
+                id: 'visualisasi-algoritma',
+                number: '04',
+                title: 'Visualisasi Algoritma',
+                category: 'Web App',
+                year: '2025',
+                tiltClass: 'tilt-right',
+                offsetClass: 'md:mt-12',
+                summary: 'Eksplorasi interaktif metode numerik dan pencarian graf (Breadth-First Search) dalam antarmuka web minimalis.',
+                tags: ['Graph Theory', 'BFS Algorithm', 'Numerical Methods', 'Canvas / DOM'],
+                highlights: [
+                    'Visualisasi langkah demi langkah penelusuran simpul Breadth-First Search (BFS).',
+                    'Penyorotan jalur terpendek dan antrean simpul (Queue) secara langsung.',
+                    'Membantu pemahaman konsep struktur data dan analisis algoritma secara visual.'
+                ],
+                renderDemo: () => `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-champagne">Simulasi Traversal BFS (A → F)</span>
+                            <button onclick="window.stepBfsDemo()" class="px-3.5 py-1.5 rounded-full bg-maroon-primary hover:bg-maroon-crimson text-xs font-semibold text-alabaster transition-colors cursor-pointer">Jalankan Langkah BFS →</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 py-2">
+                            ${['A', 'B', 'C', 'D', 'E', 'F'].map((node, i) => `
+                                <div id="bfs-node-${i}" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-alabaster/25 bg-maroon-velvet flex items-center justify-center font-mono font-bold text-sm text-alabaster transition-all duration-300">
+                                    ${node}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <p id="bfs-status" class="text-xs font-mono text-dusty">Queue awal: [A] — Klik tombol untuk menelusuri graf.</p>
+                    </div>
+                `
+            }
+        ];
+
+        // =========================================
+        // 2. INTRO SEQUENCE ("GS") CONTROLLER
+        // =========================================
+        const introScreen = document.getElementById('intro-screen');
+        const gsLogo = document.getElementById('gs-logo');
+        const replayIntroBtn = document.getElementById('replay-intro-btn');
+
+        function playGsIntro() {
+            // Reset hero reveal state
+            document.body.classList.remove('hero-revealed');
+            document.body.style.overflow = 'hidden';
+
+            // Reset & retrigger intro animations
+            introScreen.classList.remove('is-hidden', 'animate-intro-bg');
+            gsLogo.classList.remove('animate-gs-text');
+            
+            void introScreen.offsetWidth; // Force reflow
+
+            introScreen.classList.add('animate-intro-bg');
+            gsLogo.classList.add('animate-gs-text');
+
+            // Complete intro and trigger Hero entrance
+            setTimeout(() => {
+                introScreen.classList.add('is-hidden');
+                document.body.style.overflow = '';
+                document.body.classList.add('hero-revealed');
+            }, 1420);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            playGsIntro();
+            renderProjects('all');
+            initScrollReveal();
+        });
+
+        replayIntroBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            playGsIntro();
+        });
+
+        // =========================================
+        // 3. CURSOR AMBIENT MAROON SPOTLIGHT
+        // =========================================
+        const cursorGlow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            if (!cursorGlow) return;
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+        }, { passive: true });
+
+        // =========================================
+        // 4. RENDER & FILTER PORTFOLIO PROJECTS
+        // =========================================
+        const projectsGrid = document.getElementById('projects-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filterCategory) {
+            const filtered = filterCategory === 'all'
+                ? PROJECTS
+                : PROJECTS.filter(p => p.category === filterCategory);
+
+            projectsGrid.innerHTML = filtered.map((project) => `
+                <article 
+                    onclick="openProjectModal('${project.id}')"
+                    class="project-card ${project.tiltClass} ${project.offsetClass || ''} group rounded-3xl p-7 sm:p-9 cursor-pointer relative overflow-hidden flex flex-col justify-between"
+                >
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <span class="font-mono text-xs sm:text-sm tracking-widest uppercase text-champagne">
+                                ${project.number} / ${project.category}
+                            </span>
+                            <span class="font-mono text-xs text-dusty/80 px-3 py-1 rounded-full bg-maroon-velvet border border-alabaster/10">
+                                ${project.year}
+                            </span>
+                        </div>
+
+                        <h3 class="font-totem font-extrabold text-2xl sm:text-3xl text-alabaster group-hover:text-champagne transition-colors mb-4">
+                            ${project.title}
+                        </h3>
+
+                        <p class="text-dusty text-sm sm:text-base leading-relaxed mb-7">
+                            ${project.summary}
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${project.tags.map(tag => `
+                                <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-maroon-velvet/90 text-alabaster/85 border border-alabaster/12">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <div class="pt-4 border-t border-alabaster/10 flex items-center justify-between text-xs sm:text-sm font-semibold text-alabaster">
+                            <span>Buka Pratinjau & Detail</span>
+                            <span class="w-8 h-8 rounded-full bg-maroon-primary group-hover:bg-maroon-crimson flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                                ↗
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-maroon-crimson', 'text-alabaster', 'border-maroon-crimson');
+                    b.classList.add('bg-maroon-card/70', 'text-dusty', 'border-alabaster/15');
+                });
+                btn.classList.remove('bg-maroon-card/70', 'text-dusty', 'border-alabaster/15');
+                btn.classList.add('bg-maroon-crimson', 'text-alabaster', 'border-maroon-crimson');
+
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // =========================================
+        // 5. PROJECT DETAIL MODAL & MINI-DEMOS
+        // =========================================
+        const modal = document.getElementById('project-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        let demoCartItems = 0;
+        let bfsStep = 0;
+        let editorialLarge = false;
+
+        window.openProjectModal = function(projectId) {
+            const project = PROJECTS.find(p => p.id === projectId);
+            if (!project) return;
+
+            demoCartItems = 0;
+            bfsStep = 0;
+            editorialLarge = false;
+
+            document.getElementById('modal-index').textContent = `${project.number} / ${project.category} • ${project.year}`;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.summary;
+            
+            document.getElementById('modal-tags').innerHTML = project.tags.map(t => `
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-maroon-velvet text-champagne border border-champagne/25">${t}</span>
+            `).join('');
+
+            document.getElementById('modal-highlights').innerHTML = project.highlights.map(h => `
+                <li>${h}</li>
+            `).join('');
+
+            document.getElementById('modal-live-demo').innerHTML = project.renderDemo();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95');
+                modalPanel.classList.add('scale-100');
+            });
+        };
+
+        function closeProjectModal() {
+            modal.classList.add('opacity-0');
+            modalPanel.classList.remove('scale-100');
+            modalPanel.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 280);
+        }
+
+        closeModalBtn.addEventListener('click', closeProjectModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // Demo Helpers inside Modal
+        window.addDemoCart = function(itemName) {
+            demoCartItems++;
+            const countEl = document.getElementById('demo-cart-count');
+            const statusEl = document.getElementById('demo-cart-status');
+            if (countEl) countEl.textContent = `Keranjang: ${demoCartItems} item`;
+            if (statusEl) statusEl.textContent = `✓ "${itemName}" ditambahkan ke keranjang belanja.`;
+        };
+
+        window.runCalcDemo = function(op) {
+            const sub = document.getElementById('calc-sub');
+            const disp = document.getElementById('calc-display');
+            if (!sub || !disp) return;
+
+            if (op === 'add') {
+                sub.textContent = 'Mode Gratis • Operasi Dasar';
+                disp.textContent = '12 + 8 = 20';
+            } else if (op === 'sub') {
+                sub.textContent = 'Mode Gratis • Operasi Dasar';
+                disp.textContent = '50 - 15 = 35';
+            } else if (op === 'mul') {
+                sub.textContent = '⚠️ PAYWALL AKTIF';
+                disp.textContent = 'Upgrade Pro Rp 99rb/bln untuk ×';
+            }
+        };
+
+        window.toggleEditorialFont = function() {
+            const sample = document.getElementById('editorial-sample');
+            if (!sample) return;
+            editorialLarge = !editorialLarge;
+            sample.classList.toggle('text-base', editorialLarge);
+            sample.classList.toggle('text-sm', !editorialLarge);
+        };
+
+        window.stepBfsDemo = function() {
+            const nodes = ['A', 'B', 'C', 'D', 'E', 'F'];
+            const status = document.getElementById('bfs-status');
+            if (bfsStep < nodes.length) {
+                const el = document.getElementById(`bfs-node-${bfsStep}`);
+                if (el) {
+                    el.classList.remove('bg-maroon-velvet', 'border-alabaster/25');
+                    el.classList.add('bg-maroon-crimson', 'border-champagne', 'scale-110');
+                }
+                const visited = nodes.slice(0, bfsStep + 1).join(' → ');
+                if (status) status.textContent = `Simpul dikunjungi: ${visited}`;
+                bfsStep++;
+            } else {
+                // Reset
+                nodes.forEach((_, idx) => {
+                    const el = document.getElementById(`bfs-node-${idx}`);
+                    if (el) {
+                        el.classList.add('bg-maroon-velvet', 'border-alabaster/25');
+                        el.classList.remove('bg-maroon-crimson', 'border-champagne', 'scale-110');
+                    }
+                });
+                bfsStep = 0;
+                if (status) status.textContent = 'Siklus BFS diulang. Klik tombol untuk memulai lagi.';
+            }
+        };
+
+        // =========================================
+        // 6. SCROLL REVEAL & COPY EMAIL TOAST
+        // =========================================
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.14 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        }
+
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const toastMsg = document.getElementById('toast-msg');
+
+        copyEmailBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'halo@gedesuparyane.id';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            toastMsg.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toastMsg.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        });
+    </script>
+</body>
+</html>
