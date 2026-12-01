@@ -296,23 +296,6 @@
             box-shadow: 0 24px 50px -12px rgba(10, 1, 3, 0.75), 0 0 30px rgba(181, 25, 52, 0.18);
         }
 
-        /* Article List Item Styling */
-        .article-row {
-            background-color: rgba(51, 7, 16, 0.72);
-            border: 1px solid var(--border-hairline);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                        background-color 0.3s ease,
-                        border-color 0.3s ease,
-                        box-shadow 0.35s ease;
-        }
-
-        .article-row:hover {
-            transform: translateX(6px);
-            background-color: #3D0914;
-            border-color: rgba(223, 190, 140, 0.45);
-            box-shadow: 0 18px 40px -12px rgba(10, 1, 3, 0.75);
-        }
-
         /* Page Transition Animation */
         .page-fade-in {
             animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -631,7 +614,7 @@
     </main>
 
     <!-- =========================================
-         HALAMAN ARTIKEL (DAFTAR DARI FOLDER "artikel/")
+         HALAMAN ARTIKEL (DARI FOLDER "artikel/")
          ========================================= -->
     <section id="halaman-artikel" class="hidden relative z-10 min-h-screen pt-28 sm:pt-36 pb-24 px-6 md:px-12 max-w-5xl mx-auto">
         <!-- Breadcrumb & Tombol Kembali -->
@@ -683,19 +666,8 @@
             </div>
         </div>
 
-        <!-- Artikel Pilihan / Terbaru (Featured Card) -->
-        <div id="featured-article-container" class="mb-10">
-            <!-- Diisi otomatis lewat JS -->
-        </div>
-
-        <!-- Header Daftar List Artikel -->
-        <div class="flex items-center justify-between mb-5 px-1">
-            <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">Daftar Semua Artikel</h2>
-            <span id="article-showing-info" class="font-mono text-xs text-dusty">Menampilkan semua artikel</span>
-        </div>
-
-        <!-- Daftar List Artikel dari Folder "artikel/" -->
-        <div id="articles-list-container" class="space-y-4">
+        <!-- Artikel Pilihan / Hasil Tampilan Artikel -->
+        <div id="featured-article-container" class="space-y-6">
             <!-- Diisi otomatis lewat JS -->
         </div>
     </section>
@@ -766,8 +738,7 @@
 
     <script>
         // =========================================
-        // 0. KONFIGURASI DAFTAR ARTIKEL DARI FOLDER "artikel/"
-        //    Tambahkan file HTML baru dari folder "artikel/" di sini
+        // 0. KONFIGURASI ARTIKEL DARI FOLDER "artikel/"
         // =========================================
         const DAFTAR_ARTIKEL = [
             {
@@ -971,7 +942,6 @@
             void halamanArtikel.offsetWidth;
             halamanArtikel.classList.add('page-fade-in');
 
-            // Highlight tombol Artikel di navbar
             navArtikel.classList.remove('text-dusty');
             navArtikel.classList.add('bg-maroon-crimson', 'text-alabaster');
 
@@ -992,7 +962,6 @@
             void berandaView.offsetWidth;
             berandaView.classList.add('page-fade-in');
 
-            // Reset highlight tombol Artikel di navbar
             navArtikel.classList.add('text-dusty');
             navArtikel.classList.remove('bg-maroon-crimson', 'text-alabaster');
 
@@ -1009,11 +978,9 @@
         }
 
         // =========================================
-        // 3. RENDER HALAMAN ARTIKEL (DARI FOLDER "artikel/")
+        // 3. RENDER HALAMAN ARTIKEL (TANPA articles-list-container)
         // =========================================
         async function sinkronisasiMetadataOtomatis() {
-            // Jika dijalankan lewat server lokal (HTTP/HTTPS), otomatis baca <title> & <meta description>
-            // dari file artikel/*.html apabila judul belum diisi manual
             if (!window.location.protocol.startsWith('http')) return;
 
             let adaPerubahan = false;
@@ -1071,16 +1038,55 @@
             renderHalamanArtikel();
         };
 
+        function buatKartuArtikel(artikel, isUtama = false) {
+            return `
+                <a href="${artikel.file}" class="group block rounded-3xl bg-gradient-to-br from-maroon-card via-maroon-card to-maroon-velvet border border-champagne/35 hover:border-champagne p-7 sm:p-10 transition-all duration-300 shadow-2xl hover:-translate-y-1">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            ${isUtama ? `
+                                <span class="px-3 py-1 rounded-full bg-maroon-crimson text-alabaster font-mono text-[11px] uppercase tracking-wider font-semibold">
+                                    ★ Artikel Pilihan
+                                </span>
+                            ` : ''}
+                            <span class="px-3 py-1 rounded-full bg-maroon-obsidian/80 border border-alabaster/15 text-champagne font-mono text-xs">
+                                ${artikel.kategori || 'Artikel'}
+                            </span>
+                        </div>
+                        <span class="font-mono text-xs text-dusty">
+                            ${artikel.tanggal || ''} • ${artikel.waktuBaca || '5 mnt baca'}
+                        </span>
+                    </div>
+
+                    <h2 class="font-totem font-extrabold text-2xl sm:text-4xl text-alabaster group-hover:text-champagne transition-colors mb-3 leading-snug">
+                        ${artikel.judul}
+                    </h2>
+
+                    <p class="text-dusty text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
+                        ${artikel.ringkasan}
+                    </p>
+
+                    <div class="pt-4 border-t border-alabaster/10 flex flex-wrap items-center justify-between gap-4">
+                        <span class="font-mono text-xs text-dusty/80 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-champagne/80"></span>
+                            File: <code class="text-champagne">${artikel.file}</code>
+                        </span>
+
+                        <span class="inline-flex items-center gap-2 text-sm font-semibold text-champagne group-hover:text-alabaster transition-colors">
+                            <span>Baca Artikel Lengkap</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </span>
+                    </div>
+                </a>
+            `;
+        }
+
         function renderHalamanArtikel() {
             const totalBadge = document.getElementById('article-total-badge');
-            const showingInfo = document.getElementById('article-showing-info');
             const featuredContainer = document.getElementById('featured-article-container');
-            const listContainer = document.getElementById('articles-list-container');
 
             totalBadge.textContent = `${DAFTAR_ARTIKEL.length} Artikel`;
             renderFilterKategoriArtikel();
 
-            // Filter berdasarkan kategori & pencarian
             const hasilFilter = DAFTAR_ARTIKEL.filter(item => {
                 const cocokKategori = artikelKategoriAktif === 'Semua' || (item.kategori || 'Umum') === artikelKategoriAktif;
                 const q = artikelKataKunci.toLowerCase().trim();
@@ -1092,55 +1098,8 @@
                 return cocokKategori && cocokCari;
             });
 
-            // Tampilkan Artikel Utama (Featured) jika sedang di tab "Semua" & tidak mencari
-            const artikelUtama = DAFTAR_ARTIKEL.find(a => a.unggulan) || DAFTAR_ARTIKEL[0];
-            if (artikelUtama && artikelKategoriAktif === 'Semua' && !artikelKataKunci.trim()) {
-                featuredContainer.classList.remove('hidden');
-                featuredContainer.innerHTML = `
-                    <a href="${artikelUtama.file}" class="group block rounded-3xl bg-gradient-to-br from-maroon-card via-maroon-card to-maroon-velvet border border-champagne/35 hover:border-champagne p-7 sm:p-10 transition-all duration-300 shadow-2xl hover:-translate-y-1">
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                            <div class="flex flex-wrap items-center gap-2.5">
-                                <span class="px-3 py-1 rounded-full bg-maroon-crimson text-alabaster font-mono text-[11px] uppercase tracking-wider font-semibold">
-                                    ★ Artikel Pilihan
-                                </span>
-                                <span class="px-3 py-1 rounded-full bg-maroon-obsidian/80 border border-alabaster/15 text-champagne font-mono text-xs">
-                                    ${artikelUtama.kategori || 'Artikel'}
-                                </span>
-                            </div>
-                            <span class="font-mono text-xs text-dusty">
-                                ${artikelUtama.tanggal || ''} • ${artikelUtama.waktuBaca || '5 mnt baca'}
-                            </span>
-                        </div>
-
-                        <h2 class="font-totem font-extrabold text-2xl sm:text-4xl text-alabaster group-hover:text-champagne transition-colors mb-3 leading-snug">
-                            ${artikelUtama.judul}
-                        </h2>
-
-                        <p class="text-dusty text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
-                            ${artikelUtama.ringkasan}
-                        </p>
-
-                        <div class="pt-4 border-t border-alabaster/10 flex flex-wrap items-center justify-between gap-4">
-                            <span class="font-mono text-xs text-dusty/80 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-champagne/80"></span>
-                                File: <code class="text-champagne">${artikelUtama.file}</code>
-                            </span>
-
-                            <span class="inline-flex items-center gap-2 text-sm font-semibold text-champagne group-hover:text-alabaster transition-colors">
-                                <span>Baca Artikel Lengkap</span>
-                                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                            </span>
-                        </div>
-                    </a>
-                `;
-            } else {
-                featuredContainer.classList.add('hidden');
-            }
-
-            // Render Daftar List Artikel
             if (hasilFilter.length === 0) {
-                showingInfo.textContent = '0 artikel ditemukan';
-                listContainer.innerHTML = `
+                featuredContainer.innerHTML = `
                     <div class="rounded-2xl bg-maroon-velvet/70 border border-alabaster/12 p-10 text-center">
                         <p class="text-alabaster font-semibold text-lg mb-2">Artikel tidak ditemukan</p>
                         <p class="text-dusty text-sm mb-5">Tidak ada artikel yang cocok dengan filter atau kata kunci "<span class="text-champagne">${artikelKataKunci}</span>".</p>
@@ -1152,61 +1111,14 @@
                 return;
             }
 
-            showingInfo.textContent = `Menampilkan ${hasilFilter.length} dari ${DAFTAR_ARTIKEL.length} artikel`;
-
-            listContainer.innerHTML = hasilFilter.map((artikel, idx) => {
-                const nomorUrut = String(idx + 1).padStart(2, '0');
-                return `
-                    <a href="${artikel.file}" class="article-row group block rounded-2xl p-6 sm:p-7">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                            <div class="flex items-start gap-4 sm:gap-6">
-                                <!-- Nomor Urut -->
-                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-champagne/75 group-hover:text-champagne transition-colors pt-0.5 select-none">
-                                    ${nomorUrut}
-                                </span>
-
-                                <div class="space-y-2">
-                                    <!-- Metadata Atas -->
-                                    <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-                                        <span class="px-2.5 py-0.5 rounded-full bg-maroon-velvet border border-champagne/30 text-champagne">
-                                            ${artikel.kategori || 'Umum'}
-                                        </span>
-                                        <span class="text-dusty">${artikel.tanggal || ''}</span>
-                                        <span class="text-dusty/50">•</span>
-                                        <span class="text-dusty">${artikel.waktuBaca || '4 mnt baca'}</span>
-                                    </div>
-
-                                    <!-- Judul Artikel -->
-                                    <h3 class="font-display font-bold text-lg sm:text-2xl text-alabaster group-hover:text-champagne transition-colors">
-                                        ${artikel.judul}
-                                    </h3>
-
-                                    <!-- Ringkasan -->
-                                    <p class="text-dusty text-sm leading-relaxed max-w-2xl">
-                                        ${artikel.ringkasan}
-                                    </p>
-
-                                    <!-- Path File di Folder artikel/ -->
-                                    <div class="pt-1">
-                                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-dusty/75">
-                                            <span>📄</span>
-                                            <span>${artikel.file}</span>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Tombol Panah Buka Artikel -->
-                            <div class="self-end sm:self-center shrink-0 flex items-center gap-2.5">
-                                <span class="text-xs font-medium text-dusty group-hover:text-alabaster sm:hidden">Baca</span>
-                                <span class="w-11 h-11 rounded-full bg-maroon-primary group-hover:bg-maroon-crimson border border-alabaster/15 flex items-center justify-center text-alabaster transition-transform duration-300 group-hover:translate-x-1">
-                                    ↗
-                                </span>
-                            </div>
-                        </div>
-                    </a>
-                `;
-            }).join('');
+            if (artikelKategoriAktif === 'Semua' && !artikelKataKunci.trim()) {
+                const artikelUtama = DAFTAR_ARTIKEL.find(a => a.unggulan) || DAFTAR_ARTIKEL[0];
+                featuredContainer.innerHTML = buatKartuArtikel(artikelUtama, true);
+            } else {
+                featuredContainer.innerHTML = hasilFilter
+                    .map(item => buatKartuArtikel(item, Boolean(item.unggulan)))
+                    .join('');
+            }
         }
 
         window.resetFilterArtikel = function() {
@@ -1253,7 +1165,6 @@
             initScrollReveal();
             sinkronisasiMetadataOtomatis();
 
-            // Jika dibuka langsung dengan #artikel (misalnya tombol kembali dari artikel/berita1.html)
             if (window.location.hash === '#artikel') {
                 introScreen.classList.add('is-hidden');
                 document.body.classList.add('hero-revealed');
