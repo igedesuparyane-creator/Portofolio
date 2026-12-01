@@ -296,6 +296,39 @@
             box-shadow: 0 24px 50px -12px rgba(10, 1, 3, 0.75), 0 0 30px rgba(181, 25, 52, 0.18);
         }
 
+        /* Article List Item Styling */
+        .article-row {
+            background-color: rgba(51, 7, 16, 0.72);
+            border: 1px solid var(--border-hairline);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.3s ease,
+                        border-color 0.3s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .article-row:hover {
+            transform: translateX(6px);
+            background-color: #3D0914;
+            border-color: rgba(223, 190, 140, 0.45);
+            box-shadow: 0 18px 40px -12px rgba(10, 1, 3, 0.75);
+        }
+
+        /* Page Transition Animation */
+        .page-fade-in {
+            animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         /* Diagonal Section Divider */
         .diagonal-velvet-section {
             background-color: var(--bg-velvet);
@@ -347,23 +380,25 @@
          MINIMAL FLOATING HEADER
          ========================================= -->
     <header class="fixed top-0 left-0 right-0 z-30 px-6 md:px-12 py-5 flex items-center justify-between pointer-events-none">
-        <a href="#top" class="pointer-events-auto font-display font-extrabold text-xl tracking-tight text-alabaster hover:text-champagne transition-colors flex items-center gap-2">
+        <a href="#top" onclick="kembaliKeBeranda(event, 'top')" class="pointer-events-auto font-display font-extrabold text-xl tracking-tight text-alabaster hover:text-champagne transition-colors flex items-center gap-2">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-maroon-crimson"></span>
             <span>GS.</span>
         </a>
 
         <nav class="pointer-events-auto flex items-center gap-1 sm:gap-2 bg-maroon-velvet/80 backdrop-blur-md border border-alabaster/15 px-3 py-1.5 rounded-full shadow-lg">
-            <a href="#karya" class="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Karya</a>
-            <a href="#prinsip" class="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Prinsip</a>
-            <a href="#tentang" class="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Tentang</a>
+            <a href="#karya" onclick="kembaliKeBeranda(event, 'karya')" class="nav-link px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Karya</a>
+            <a href="#artikel" onclick="bukaHalamanArtikel(event)" id="nav-artikel" class="nav-link px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Artikel</a>
+            <a href="#prinsip" onclick="kembaliKeBeranda(event, 'prinsip')" class="nav-link px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Prinsip</a>
+            <a href="#tentang" onclick="kembaliKeBeranda(event, 'tentang')" class="nav-link px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium text-dusty hover:text-alabaster transition-colors rounded-full">Tentang</a>
         </nav>
     </header>
 
     <!-- =========================================
-         2. CENTERED HERO SECTION
+         HALAMAN UTAMA (BERANDA PORTOFOLIO)
          ========================================= -->
-    <main id="top" class="relative z-10">
-        <section class="min-h-screen w-full flex flex-col items-center justify-center px-6 relative overflow-hidden">
+    <main id="beranda-view" class="relative z-10">
+        <!-- 2. CENTERED HERO SECTION -->
+        <section id="top" class="min-h-screen w-full flex flex-col items-center justify-center px-6 relative overflow-hidden">
             <!-- Architectural Subtle Background Lines -->
             <div class="absolute inset-0 pointer-events-none flex justify-center items-center opacity-20">
                 <div class="w-[75vw] h-[75vw] max-w-[780px] max-h-[780px] rounded-full border border-alabaster/10"></div>
@@ -393,12 +428,24 @@
                     Berbagai hasil karya dari saya — merancang antarmuka web yang fungsional, bersih, dan berkarakter.
                 </p>
 
-                <!-- Action Buttons -->
-                <div class="hero-anim-item delay-500 flex flex-wrap items-center justify-center gap-4">
+                <!-- Action Buttons: "Artikel" di Tengah antara "Lihat Karya" & "Tentang Saya" -->
+                <div class="hero-anim-item delay-500 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+                    <!-- Kiri: Lihat Karya -->
                     <a href="#karya" class="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-maroon-primary hover:bg-maroon-crimson text-alabaster font-semibold text-sm sm:text-base transition-all duration-300 shadow-[0_10px_30px_rgba(122,9,28,0.5)] hover:shadow-[0_14px_36px_rgba(181,25,52,0.65)] hover:-translate-y-0.5">
                         <span>Lihat Karya</span>
                         <span class="inline-block transition-transform duration-300 group-hover:translate-y-1">↓</span>
                     </a>
+
+                    <!-- Tengah (Sedikit Terangkat): Artikel -->
+                    <a href="#artikel" onclick="bukaHalamanArtikel(event)" class="group relative inline-flex items-center gap-2.5 px-7 py-3.5 sm:-translate-y-1.5 rounded-full bg-maroon-card hover:bg-maroon-elevated border border-champagne/55 hover:border-champagne text-champagne hover:text-alabaster font-semibold text-sm sm:text-base transition-all duration-300 shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_34px_rgba(223,190,140,0.2)] hover:-translate-y-2">
+                        <svg class="w-4 h-4 text-champagne transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                        </svg>
+                        <span>Artikel</span>
+                        <span class="text-xs opacity-80 transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                    </a>
+
+                    <!-- Kanan: Tentang Saya -->
                     <a href="#tentang" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-maroon-velvet/80 hover:bg-maroon-card border border-alabaster/20 hover:border-alabaster/40 text-alabaster font-medium text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5">
                         <span>Tentang Saya</span>
                     </a>
@@ -412,9 +459,7 @@
             </div>
         </section>
 
-        <!-- =========================================
-             3. ANGLED MARQUEE TICKER (UNCROPPED)
-             ========================================= -->
+        <!-- 3. ANGLED MARQUEE TICKER (UNCROPPED) -->
         <div class="marquee-section select-none">
             <div class="marquee-wrapper py-3.5 sm:py-4">
                 <div class="marquee-track font-display font-bold text-sm sm:text-base tracking-[0.16em] uppercase text-alabaster/95">
@@ -440,7 +485,7 @@
                     <span class="text-champagne">✦</span>
                     <span class="mx-6">CLEAN CODE</span>
                     <span class="text-champagne">✦</span>
-                    <!-- Set 3 (Seamless Duplicate Half) -->
+                    <!-- Set 3 -->
                     <span class="mx-6">WEB DEVELOPMENT</span>
                     <span class="text-champagne">✦</span>
                     <span class="mx-6">UI/UX DESIGN</span>
@@ -451,7 +496,7 @@
                     <span class="text-champagne">✦</span>
                     <span class="mx-6">CLEAN CODE</span>
                     <span class="text-champagne">✦</span>
-                    <!-- Set 4 (Seamless Duplicate Half) -->
+                    <!-- Set 4 -->
                     <span class="mx-6">WEB DEVELOPMENT</span>
                     <span class="text-champagne">✦</span>
                     <span class="mx-6">UI/UX DESIGN</span>
@@ -466,9 +511,7 @@
             </div>
         </div>
 
-        <!-- =========================================
-             4. HASIL KARYA PILIHAN (FILTERABLE + TILTED CARDS)
-             ========================================= -->
+        <!-- 4. HASIL KARYA PILIHAN -->
         <section id="karya" class="py-24 sm:py-32 px-6 md:px-12 max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal-on-scroll">
                 <div>
@@ -501,9 +544,7 @@
             </div>
         </section>
 
-        <!-- =========================================
-             5. PENDEKATAN & PRINSIP (DIAGONAL SECTION)
-             ========================================= -->
+        <!-- 5. PENDEKATAN & PRINSIP (DIAGONAL SECTION) -->
         <section id="prinsip" class="diagonal-velvet-section py-28 sm:py-36 px-6 md:px-12 my-8 border-y border-alabaster/10">
             <div class="max-w-6xl mx-auto">
                 <div class="mb-16 reveal-on-scroll">
@@ -544,9 +585,7 @@
             </div>
         </section>
 
-        <!-- =========================================
-             6. TENTANG & KONTAK
-             ========================================= -->
+        <!-- 6. TENTANG & KONTAK -->
         <section id="tentang" class="py-24 sm:py-32 px-6 md:px-12 max-w-5xl mx-auto">
             <div class="reveal-on-scroll rounded-3xl bg-maroon-card/85 border border-alabaster/15 p-8 sm:p-14 relative overflow-hidden shadow-2xl">
                 <!-- Decorative Maroon Accent Glow -->
@@ -579,6 +618,10 @@
                         </svg>
                     </button>
 
+                    <a href="#artikel" onclick="bukaHalamanArtikel(event)" class="px-6 py-3.5 rounded-full bg-maroon-velvet hover:bg-maroon-elevated border border-champagne/35 text-champagne hover:text-alabaster text-sm sm:text-base font-medium transition-colors">
+                        Baca Artikel →
+                    </a>
+
                     <a href="#karya" class="px-6 py-3.5 rounded-full border border-alabaster/20 hover:border-alabaster/40 text-dusty hover:text-alabaster text-sm sm:text-base font-medium transition-colors">
                         Kembali ke Karya ↑
                     </a>
@@ -586,6 +629,76 @@
             </div>
         </section>
     </main>
+
+    <!-- =========================================
+         HALAMAN ARTIKEL (DAFTAR DARI FOLDER "artikel/")
+         ========================================= -->
+    <section id="halaman-artikel" class="hidden relative z-10 min-h-screen pt-28 sm:pt-36 pb-24 px-6 md:px-12 max-w-5xl mx-auto">
+        <!-- Breadcrumb & Tombol Kembali -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <button type="button" onclick="kembaliKeBeranda(event, 'top')" class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-maroon-velvet hover:bg-maroon-card border border-alabaster/20 hover:border-champagne/45 text-alabaster text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                <span class="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+                <span>Kembali ke Beranda</span>
+            </button>
+
+            <div class="flex items-center gap-2 font-mono text-xs text-dusty">
+                <span>Direktori:</span>
+                <span class="px-3 py-1 rounded-full bg-maroon-card border border-alabaster/15 text-champagne">artikel/*.html</span>
+                <span id="article-total-badge" class="px-3 py-1 rounded-full bg-maroon-primary/60 text-alabaster border border-alabaster/15">0 Artikel</span>
+            </div>
+        </div>
+
+        <!-- Header Halaman Artikel -->
+        <div class="mb-12">
+            <span class="tilted-tag inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-maroon-card/90 border border-alabaster/20 text-[11px] font-mono tracking-[0.18em] uppercase text-champagne mb-5">
+                <span class="w-1.5 h-1.5 rounded-full bg-maroon-crimson"></span>
+                JURNAL & TULISAN • ARSIP ARTIKEL
+            </span>
+            <h1 class="font-totem font-extrabold text-4xl sm:text-6xl text-alabaster tracking-tight leading-[1.08] mb-4">
+                Artikel & Catatan
+            </h1>
+            <p class="text-dusty text-base sm:text-lg max-w-2xl leading-relaxed">
+                Kumpulan tulisan, dokumentasi kuliah Informatika, serta catatan eksplorasi web yang tersimpan pada folder <code class="font-mono text-champagne text-sm bg-maroon-card px-2 py-0.5 rounded">artikel/</code>.
+            </p>
+        </div>
+
+        <!-- Bar Pencarian & Filter Kategori Artikel -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 p-4 sm:p-5 rounded-2xl bg-maroon-velvet/85 border border-alabaster/12">
+            <!-- Input Pencarian -->
+            <div class="relative flex-1">
+                <svg class="w-4 h-4 text-dusty absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input 
+                    type="text" 
+                    id="article-search-input" 
+                    placeholder="Cari judul, topik, atau nama file artikel..." 
+                    class="w-full pl-11 pr-4 py-2.5 rounded-full bg-maroon-obsidian/90 border border-alabaster/15 focus:border-champagne/60 focus:outline-none text-sm text-alabaster placeholder-dusty/60 transition-colors"
+                >
+            </div>
+
+            <!-- Filter Kategori Dinamis -->
+            <div id="article-category-filters" class="flex flex-wrap items-center gap-2">
+                <!-- Diisi otomatis lewat JS -->
+            </div>
+        </div>
+
+        <!-- Artikel Pilihan / Terbaru (Featured Card) -->
+        <div id="featured-article-container" class="mb-10">
+            <!-- Diisi otomatis lewat JS -->
+        </div>
+
+        <!-- Header Daftar List Artikel -->
+        <div class="flex items-center justify-between mb-5 px-1">
+            <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">Daftar Semua Artikel</h2>
+            <span id="article-showing-info" class="font-mono text-xs text-dusty">Menampilkan semua artikel</span>
+        </div>
+
+        <!-- Daftar List Artikel dari Folder "artikel/" -->
+        <div id="articles-list-container" class="space-y-4">
+            <!-- Diisi otomatis lewat JS -->
+        </div>
+    </section>
 
     <!-- =========================================
          FOOTER + REPLAY INTRO BUTTON
@@ -652,6 +765,49 @@
     </div>
 
     <script>
+        // =========================================
+        // 0. KONFIGURASI DAFTAR ARTIKEL DARI FOLDER "artikel/"
+        //    Tambahkan file HTML baru dari folder "artikel/" di sini
+        // =========================================
+        const DAFTAR_ARTIKEL = [
+            {
+                file: 'artikel/berita1.html',
+                judul: 'Literasi Pasar Modal & Manajemen Keuangan Mahasiswa',
+                ringkasan: 'Rangkuman materi lokakarya pasar modal: mengenal instrumen investasi dasar, pengelolaan arus kas bulanan, serta strategi menghindari risiko investasi bodong.',
+                kategori: 'Literasi Keuangan',
+                tanggal: '24 November 2026',
+                waktuBaca: '4 mnt baca',
+                unggulan: true
+            },
+            {
+                file: 'artikel/berita2.html',
+                judul: 'Memahami Algoritma Breadth-First Search (BFS) Secara Visual',
+                ringkasan: 'Pembahasan langkah demi langkah cara kerja penelusuran graf menggunakan struktur data Queue beserta penerapannya dalam pencarian jalur terpendek.',
+                kategori: 'Algoritma',
+                tanggal: '15 November 2026',
+                waktuBaca: '6 mnt baca',
+                unggulan: false
+            },
+            {
+                file: 'artikel/berita3.html',
+                judul: 'Membangun Antarmuka Web Minimalis Tanpa Framework Berat',
+                ringkasan: 'Eksplorasi penggunaan HTML semantik, variabel CSS modern, dan Vanilla JavaScript untuk menciptakan website portofolio yang ringan dan responsif.',
+                kategori: 'Web Development',
+                tanggal: '03 November 2026',
+                waktuBaca: '5 mnt baca',
+                unggulan: false
+            },
+            {
+                file: 'artikel/berita4.html',
+                judul: 'Catatan Metode Numerik: Iterasi Titik Tetap dengan Python',
+                ringkasan: 'Implementasi dan analisis konvergensi metode iterasi titik tetap (Fixed-Point Iteration) untuk menyelesaikan persamaan non-linear secara komputasional.',
+                kategori: 'Informatika',
+                tanggal: '21 Oktober 2026',
+                waktuBaca: '7 mnt baca',
+                unggulan: false
+            }
+        ];
+
         // =========================================
         // 1. PROJECT DATA & INTERACTIVE PREVIEWS
         // =========================================
@@ -797,7 +953,277 @@
         ];
 
         // =========================================
-        // 2. INTRO SEQUENCE ("GS") CONTROLLER
+        // 2. NAVIGASI HALAMAN ARTIKEL & BERANDA
+        // =========================================
+        const berandaView = document.getElementById('beranda-view');
+        const halamanArtikel = document.getElementById('halaman-artikel');
+        const navArtikel = document.getElementById('nav-artikel');
+
+        let artikelKategoriAktif = 'Semua';
+        let artikelKataKunci = '';
+
+        function bukaHalamanArtikel(event) {
+            if (event) event.preventDefault();
+
+            berandaView.classList.add('hidden');
+            halamanArtikel.classList.remove('hidden');
+            halamanArtikel.classList.remove('page-fade-in');
+            void halamanArtikel.offsetWidth;
+            halamanArtikel.classList.add('page-fade-in');
+
+            // Highlight tombol Artikel di navbar
+            navArtikel.classList.remove('text-dusty');
+            navArtikel.classList.add('bg-maroon-crimson', 'text-alabaster');
+
+            if (window.location.hash !== '#artikel') {
+                history.pushState(null, '', '#artikel');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderHalamanArtikel();
+        }
+
+        function kembaliKeBeranda(event, targetId = 'top') {
+            if (event) event.preventDefault();
+
+            halamanArtikel.classList.add('hidden');
+            berandaView.classList.remove('hidden');
+            berandaView.classList.remove('page-fade-in');
+            void berandaView.offsetWidth;
+            berandaView.classList.add('page-fade-in');
+
+            // Reset highlight tombol Artikel di navbar
+            navArtikel.classList.add('text-dusty');
+            navArtikel.classList.remove('bg-maroon-crimson', 'text-alabaster');
+
+            if (targetId === 'top') {
+                history.pushState(null, '', window.location.pathname);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                history.pushState(null, '', `#${targetId}`);
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        // =========================================
+        // 3. RENDER HALAMAN ARTIKEL (DARI FOLDER "artikel/")
+        // =========================================
+        async function sinkronisasiMetadataOtomatis() {
+            // Jika dijalankan lewat server lokal (HTTP/HTTPS), otomatis baca <title> & <meta description>
+            // dari file artikel/*.html apabila judul belum diisi manual
+            if (!window.location.protocol.startsWith('http')) return;
+
+            let adaPerubahan = false;
+            for (const item of DAFTAR_ARTIKEL) {
+                if (!item.judul || !item.ringkasan) {
+                    try {
+                        const res = await fetch(item.file);
+                        if (res.ok) {
+                            const htmlText = await res.text();
+                            const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+                            if (!item.judul) {
+                                item.judul = doc.querySelector('h1')?.textContent?.trim() || doc.title || item.file;
+                            }
+                            if (!item.ringkasan) {
+                                item.ringkasan = doc.querySelector('meta[name="description"]')?.getAttribute('content')
+                                    || doc.querySelector('p')?.textContent?.trim()
+                                    || 'Klik untuk membaca isi lengkap artikel.';
+                            }
+                            adaPerubahan = true;
+                        }
+                    } catch (_) {
+                        // Abaikan jika file belum dibuat
+                    }
+                }
+            }
+            if (adaPerubahan && !halamanArtikel.classList.contains('hidden')) {
+                renderHalamanArtikel();
+            }
+        }
+
+        function renderFilterKategoriArtikel() {
+            const container = document.getElementById('article-category-filters');
+            const kategoriUnik = ['Semua', ...new Set(DAFTAR_ARTIKEL.map(a => a.kategori || 'Umum'))];
+
+            container.innerHTML = kategoriUnik.map(kat => {
+                const aktif = kat === artikelKategoriAktif;
+                return `
+                    <button 
+                        type="button" 
+                        onclick="pilihKategoriArtikel('${kat}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                            aktif 
+                            ? 'bg-maroon-crimson text-alabaster border border-maroon-crimson shadow-md' 
+                            : 'bg-maroon-card/80 text-dusty hover:text-alabaster border border-alabaster/15'
+                        }"
+                    >
+                        ${kat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.pilihKategoriArtikel = function(kategori) {
+            artikelKategoriAktif = kategori;
+            renderHalamanArtikel();
+        };
+
+        function renderHalamanArtikel() {
+            const totalBadge = document.getElementById('article-total-badge');
+            const showingInfo = document.getElementById('article-showing-info');
+            const featuredContainer = document.getElementById('featured-article-container');
+            const listContainer = document.getElementById('articles-list-container');
+
+            totalBadge.textContent = `${DAFTAR_ARTIKEL.length} Artikel`;
+            renderFilterKategoriArtikel();
+
+            // Filter berdasarkan kategori & pencarian
+            const hasilFilter = DAFTAR_ARTIKEL.filter(item => {
+                const cocokKategori = artikelKategoriAktif === 'Semua' || (item.kategori || 'Umum') === artikelKategoriAktif;
+                const q = artikelKataKunci.toLowerCase().trim();
+                const cocokCari = !q
+                    || (item.judul || '').toLowerCase().includes(q)
+                    || (item.ringkasan || '').toLowerCase().includes(q)
+                    || (item.file || '').toLowerCase().includes(q)
+                    || (item.kategori || '').toLowerCase().includes(q);
+                return cocokKategori && cocokCari;
+            });
+
+            // Tampilkan Artikel Utama (Featured) jika sedang di tab "Semua" & tidak mencari
+            const artikelUtama = DAFTAR_ARTIKEL.find(a => a.unggulan) || DAFTAR_ARTIKEL[0];
+            if (artikelUtama && artikelKategoriAktif === 'Semua' && !artikelKataKunci.trim()) {
+                featuredContainer.classList.remove('hidden');
+                featuredContainer.innerHTML = `
+                    <a href="${artikelUtama.file}" class="group block rounded-3xl bg-gradient-to-br from-maroon-card via-maroon-card to-maroon-velvet border border-champagne/35 hover:border-champagne p-7 sm:p-10 transition-all duration-300 shadow-2xl hover:-translate-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-full bg-maroon-crimson text-alabaster font-mono text-[11px] uppercase tracking-wider font-semibold">
+                                    ★ Artikel Pilihan
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-maroon-obsidian/80 border border-alabaster/15 text-champagne font-mono text-xs">
+                                    ${artikelUtama.kategori || 'Artikel'}
+                                </span>
+                            </div>
+                            <span class="font-mono text-xs text-dusty">
+                                ${artikelUtama.tanggal || ''} • ${artikelUtama.waktuBaca || '5 mnt baca'}
+                            </span>
+                        </div>
+
+                        <h2 class="font-totem font-extrabold text-2xl sm:text-4xl text-alabaster group-hover:text-champagne transition-colors mb-3 leading-snug">
+                            ${artikelUtama.judul}
+                        </h2>
+
+                        <p class="text-dusty text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
+                            ${artikelUtama.ringkasan}
+                        </p>
+
+                        <div class="pt-4 border-t border-alabaster/10 flex flex-wrap items-center justify-between gap-4">
+                            <span class="font-mono text-xs text-dusty/80 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-champagne/80"></span>
+                                File: <code class="text-champagne">${artikelUtama.file}</code>
+                            </span>
+
+                            <span class="inline-flex items-center gap-2 text-sm font-semibold text-champagne group-hover:text-alabaster transition-colors">
+                                <span>Baca Artikel Lengkap</span>
+                                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            </span>
+                        </div>
+                    </a>
+                `;
+            } else {
+                featuredContainer.classList.add('hidden');
+            }
+
+            // Render Daftar List Artikel
+            if (hasilFilter.length === 0) {
+                showingInfo.textContent = '0 artikel ditemukan';
+                listContainer.innerHTML = `
+                    <div class="rounded-2xl bg-maroon-velvet/70 border border-alabaster/12 p-10 text-center">
+                        <p class="text-alabaster font-semibold text-lg mb-2">Artikel tidak ditemukan</p>
+                        <p class="text-dusty text-sm mb-5">Tidak ada artikel yang cocok dengan filter atau kata kunci "<span class="text-champagne">${artikelKataKunci}</span>".</p>
+                        <button type="button" onclick="resetFilterArtikel()" class="px-5 py-2.5 rounded-full bg-maroon-primary hover:bg-maroon-crimson text-alabaster text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                            Reset Pencarian
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            showingInfo.textContent = `Menampilkan ${hasilFilter.length} dari ${DAFTAR_ARTIKEL.length} artikel`;
+
+            listContainer.innerHTML = hasilFilter.map((artikel, idx) => {
+                const nomorUrut = String(idx + 1).padStart(2, '0');
+                return `
+                    <a href="${artikel.file}" class="article-row group block rounded-2xl p-6 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                            <div class="flex items-start gap-4 sm:gap-6">
+                                <!-- Nomor Urut -->
+                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-champagne/75 group-hover:text-champagne transition-colors pt-0.5 select-none">
+                                    ${nomorUrut}
+                                </span>
+
+                                <div class="space-y-2">
+                                    <!-- Metadata Atas -->
+                                    <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-maroon-velvet border border-champagne/30 text-champagne">
+                                            ${artikel.kategori || 'Umum'}
+                                        </span>
+                                        <span class="text-dusty">${artikel.tanggal || ''}</span>
+                                        <span class="text-dusty/50">•</span>
+                                        <span class="text-dusty">${artikel.waktuBaca || '4 mnt baca'}</span>
+                                    </div>
+
+                                    <!-- Judul Artikel -->
+                                    <h3 class="font-display font-bold text-lg sm:text-2xl text-alabaster group-hover:text-champagne transition-colors">
+                                        ${artikel.judul}
+                                    </h3>
+
+                                    <!-- Ringkasan -->
+                                    <p class="text-dusty text-sm leading-relaxed max-w-2xl">
+                                        ${artikel.ringkasan}
+                                    </p>
+
+                                    <!-- Path File di Folder artikel/ -->
+                                    <div class="pt-1">
+                                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-dusty/75">
+                                            <span>📄</span>
+                                            <span>${artikel.file}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Panah Buka Artikel -->
+                            <div class="self-end sm:self-center shrink-0 flex items-center gap-2.5">
+                                <span class="text-xs font-medium text-dusty group-hover:text-alabaster sm:hidden">Baca</span>
+                                <span class="w-11 h-11 rounded-full bg-maroon-primary group-hover:bg-maroon-crimson border border-alabaster/15 flex items-center justify-center text-alabaster transition-transform duration-300 group-hover:translate-x-1">
+                                    ↗
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        window.resetFilterArtikel = function() {
+            artikelKategoriAktif = 'Semua';
+            artikelKataKunci = '';
+            const searchInput = document.getElementById('article-search-input');
+            if (searchInput) searchInput.value = '';
+            renderHalamanArtikel();
+        };
+
+        document.getElementById('article-search-input').addEventListener('input', (e) => {
+            artikelKataKunci = e.target.value;
+            renderHalamanArtikel();
+        });
+
+        // =========================================
+        // 4. INTRO SEQUENCE ("GS") CONTROLLER
         // =========================================
         const introScreen = document.getElementById('intro-screen');
         const gsLogo = document.getElementById('gs-logo');
@@ -810,7 +1236,7 @@
             introScreen.classList.remove('is-hidden', 'animate-intro-bg');
             gsLogo.classList.remove('animate-gs-text');
             
-            void introScreen.offsetWidth; // Force reflow
+            void introScreen.offsetWidth;
 
             introScreen.classList.add('animate-intro-bg');
             gsLogo.classList.add('animate-gs-text');
@@ -823,18 +1249,36 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            playGsIntro();
             renderProjects('all');
             initScrollReveal();
+            sinkronisasiMetadataOtomatis();
+
+            // Jika dibuka langsung dengan #artikel (misalnya tombol kembali dari artikel/berita1.html)
+            if (window.location.hash === '#artikel') {
+                introScreen.classList.add('is-hidden');
+                document.body.classList.add('hero-revealed');
+                bukaHalamanArtikel();
+            } else {
+                playGsIntro();
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#artikel') {
+                bukaHalamanArtikel();
+            } else if (!halamanArtikel.classList.contains('hidden')) {
+                const target = window.location.hash.replace('#', '') || 'top';
+                kembaliKeBeranda(null, target);
+            }
         });
 
         replayIntroBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'instant' });
+            kembaliKeBeranda(null, 'top');
             playGsIntro();
         });
 
         // =========================================
-        // 3. CURSOR AMBIENT MAROON SPOTLIGHT
+        // 5. CURSOR AMBIENT MAROON SPOTLIGHT
         // =========================================
         const cursorGlow = document.getElementById('cursor-glow');
         window.addEventListener('mousemove', (e) => {
@@ -844,7 +1288,7 @@
         }, { passive: true });
 
         // =========================================
-        // 4. RENDER & FILTER PORTFOLIO PROJECTS
+        // 6. RENDER & FILTER PORTFOLIO PROJECTS
         // =========================================
         const projectsGrid = document.getElementById('projects-grid');
         const filterButtons = document.querySelectorAll('.filter-btn');
@@ -912,7 +1356,7 @@
         });
 
         // =========================================
-        // 5. PROJECT DETAIL MODAL & MINI-DEMOS
+        // 7. PROJECT DETAIL MODAL & MINI-DEMOS
         // =========================================
         const modal = document.getElementById('project-modal');
         const modalPanel = document.getElementById('modal-panel');
@@ -973,7 +1417,6 @@
             }
         });
 
-        // Demo Helpers inside Modal
         window.addDemoCart = function(itemName) {
             demoCartItems++;
             const countEl = document.getElementById('demo-cart-count');
@@ -1033,7 +1476,7 @@
         };
 
         // =========================================
-        // 6. SCROLL REVEAL & COPY EMAIL TOAST
+        // 8. SCROLL REVEAL & COPY EMAIL TOAST
         // =========================================
         function initScrollReveal() {
             const observer = new IntersectionObserver((entries) => {
